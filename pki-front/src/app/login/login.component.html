@@ -1,0 +1,36 @@
+<div class="login-container">
+  <h2>Login</h2>
+  <form (ngSubmit)="onLogin()" #loginForm="ngForm">
+    <div class="input-group">
+      <label for="username">Username</label>
+      <input
+        type="text"
+        id="username"
+        name="username"
+        [(ngModel)]="username"
+        required
+        placeholder="Enter your username"
+      />
+    </div>
+
+    <div class="input-group">
+      <label for="password">Password</label>
+      <input
+        type="password"
+        id="password"
+        name="password"
+        [(ngModel)]="password"
+        required
+        placeholder="Enter your password"
+      />
+    </div>
+
+    <button type="submit" [disabled]="!loginForm.form.valid || !captchaResolved">Login</button>
+  </form>
+
+  <div [hidden]="captcha">
+    <re-captcha (resolved)="resolved($event)" siteKey="6LdZBL0rAAAAAO6wlFGIhTbaYv0gs8Bl5tHqfwyX"></re-captcha>
+  </div>
+  <div [hidden]="!captcha">
+  </div>
+</div>
