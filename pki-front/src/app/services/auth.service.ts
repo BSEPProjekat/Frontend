@@ -27,4 +27,10 @@ export class AuthService {
   getToken(): string | null {
     return localStorage.getItem('jwtToken');
   }
+  isLoggedIn(): boolean {
+    return !!this.getToken();
+  }
+  logout(): void {
+    localStorage.removeItem('jwtToken');   
+  }
 }

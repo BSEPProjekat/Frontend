@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { AuthService } from '../services/auth.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-login',
@@ -12,13 +13,14 @@ export class LoginComponent {
   captcha: string = ""
   captchaResolved: boolean = false;
 
-  constructor(private authService: AuthService) {}
+  constructor(private authService: AuthService, private router: Router) {}
 
   onLogin() {
     if(!this.captchaResolved) return;
     this.authService.login(this.username, this.password).subscribe({
       next: token => {
         this.authService.saveToken(token);
+        this.router.navigate(['/home'])
         alert('Login successful!');
       },
       error: err => {

@@ -1,0 +1,14 @@
+.certificates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.certificate-card {
+  border: 1px solid #ccc;
+  padding: 1rem;
+  border-radius: 8px;
+  width: 300px;
+  background: #fafafa;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}

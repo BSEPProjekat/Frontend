@@ -1,0 +1,28 @@
+<h2>Issue Certificate</h2>
+
+<form [formGroup]="certificateForm" (ngSubmit)="onSubmit()">
+  <label for="type">Certificate Type:</label>
+  <select id="type" formControlName="type" class="form-control">
+    <option value="">--Select Type--</option>
+    <option *ngFor="let t of types" [value]="t">{{ t }}</option>
+  </select>
+
+  <input formControlName="alias" placeholder="Certificate alias" class="form-control" />
+  <input formControlName="commonName" placeholder="Common Name" class="form-control" />
+  <input formControlName="surname" placeholder="Surname" class="form-control" />
+  <input formControlName="givenName" placeholder="Given Name" class="form-control" />
+  <input formControlName="organization" placeholder="Organization" class="form-control" />
+  <input formControlName="organizationalUnit" placeholder="Organizational Unit" class="form-control" />
+  <input formControlName="country" placeholder="Country (2 letters)" maxlength="2" class="form-control" />
+  <input formControlName="email" placeholder="Email" type="email" class="form-control" />
+
+  <label>Start Date:</label>
+  <input type="date" formControlName="startDate" class="form-control" />
+
+  <label>End Date:</label>
+  <input type="date" formControlName="endDate" class="form-control" />
+
+  <button type="submit" [disabled]="certificateForm.invalid" class="btn btn-success mt-3">
+    Submit
+  </button>
+</form>

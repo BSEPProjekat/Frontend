@@ -1,0 +1,15 @@
+<div class="certificates">
+  <div *ngFor="let cert of certificates" class="certificate-card">
+    <h3>{{ cert.commonName }} ({{ cert.alias }})</h3>
+    <p><strong>Surname:</strong> {{ cert.surname }}</p>
+    <p><strong>Given name:</strong> {{ cert.givenName }}</p>
+    <p><strong>Organization:</strong> {{ cert.organization }}</p>
+    <p><strong>Unit:</strong> {{ cert.organizationalUnit }}</p>
+    <p><strong>Country:</strong> {{ cert.country }}</p>
+    <p><strong>Email:</strong> {{ cert.email }}</p>
+    <p><strong>Valid from:</strong> {{ cert.startDate | date }}</p>
+    <p><strong>Valid until:</strong> {{ cert.endDate | date }}</p>
+    <p><strong>Public Key:</strong></p>
+    <textarea readonly rows="4" cols="50">{{ cert.publicKey }}</textarea>
+  </div>
+</div>
