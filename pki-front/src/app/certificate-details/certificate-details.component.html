@@ -1,15 +1,21 @@
 <div class="certificates">
-  <div *ngFor="let cert of certificates" class="certificate-card">
-    <h3>{{ cert.commonName }} ({{ cert.alias }})</h3>
-    <p><strong>Surname:</strong> {{ cert.surname }}</p>
-    <p><strong>Given name:</strong> {{ cert.givenName }}</p>
-    <p><strong>Organization:</strong> {{ cert.organization }}</p>
-    <p><strong>Unit:</strong> {{ cert.organizationalUnit }}</p>
-    <p><strong>Country:</strong> {{ cert.country }}</p>
-    <p><strong>Email:</strong> {{ cert.email }}</p>
-    <p><strong>Valid from:</strong> {{ cert.startDate | date }}</p>
-    <p><strong>Valid until:</strong> {{ cert.endDate | date }}</p>
+  <div *ngFor="let certificate of certificates" class="certificate-card">
+    <h3>{{ certificate.commonName }} ({{ certificate.alias }})</h3>
+    <p><strong>Surname:</strong> {{ certificate.surname }}</p>
+    <p><strong>Given name:</strong> {{ certificate.givenName }}</p>
+    <p><strong>Organization:</strong> {{ certificate.organization }}</p>
+    <p><strong>Unit:</strong> {{ certificate.organizationalUnit }}</p>
+    <p><strong>Country:</strong> {{ certificate.country }}</p>
+    <p><strong>Email:</strong> {{ certificate.email }}</p>
+    <p><strong>Valid from:</strong> {{ certificate.startDate | date }}</p>
+    <p><strong>Valid until:</strong> {{ certificate.endDate | date }}</p>
+    <p><strong>Serial number:</strong> {{ certificate.serialNumber }}</p>
     <p><strong>Public Key:</strong></p>
-    <textarea readonly rows="4" cols="50">{{ cert.publicKey }}</textarea>
+    <textarea readonly rows="4" cols="50">{{ certificate.publicKey }}</textarea>
+
+    <button *ngIf="showSelectButton" class="btn btn-primary mt-2"
+            (click)="onSelect(certificate)">
+      Select
+    </button>
   </div>
 </div>

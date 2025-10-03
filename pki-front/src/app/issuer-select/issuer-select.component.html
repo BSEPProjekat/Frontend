@@ -1,0 +1,12 @@
+<h2>Select Issuer</h2>
+
+<app-certificate-details
+  [certificates]="certificates"
+  [showSelectButton]="true"
+  (selectCertificate)="onIssuerSelected($event)">
+</app-certificate-details>
+
+<div *ngIf="selectedIssuer" class="mt-3">
+  <h4>Selected issuer: {{ selectedIssuer.commonName }} ({{ selectedIssuer.serialNumber }})</h4>
+  <button class="btn btn-success" (click)="onConfirm()">Confirm</button>
+</div>

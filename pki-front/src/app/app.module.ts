@@ -13,6 +13,7 @@ import { IssueCertificateComponent } from './issue-certificate/issue-certificate
 import { ReactiveFormsModule } from '@angular/forms';
 import { CertificatesComponent } from './certificates/certificates.component';
 import { CertificateDetailsComponent } from './certificate-details/certificate-details.component';
+import { IssuerSelectComponent } from './issuer-select/issuer-select.component';
 
 @NgModule({
   declarations: [
@@ -21,7 +22,8 @@ import { CertificateDetailsComponent } from './certificate-details/certificate-d
     HomeComponent,
     IssueCertificateComponent,
     CertificatesComponent,
-    CertificateDetailsComponent
+    CertificateDetailsComponent,
+    IssuerSelectComponent
   ],
   imports: [
     BrowserModule,

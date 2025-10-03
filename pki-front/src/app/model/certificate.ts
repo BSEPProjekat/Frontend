@@ -9,5 +9,6 @@ export interface Certificate {
   email: string;
   startDate: string;      
   endDate: string;
-  publicKey: string;        
+  publicKey: string; 
+  serialNumber: string;       
 }

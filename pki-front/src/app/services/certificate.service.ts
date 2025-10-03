@@ -13,7 +13,7 @@ export class CertificateService {
 
   constructor(private http: HttpClient) { }
 
-  issueCertificate(certificate: Certificate): Observable<string> {
+  issueRootCertificate(certificate: Certificate): Observable<string> {
     const token = localStorage.getItem('jwtToken');
     const headers = new HttpHeaders().set('Authorization', 'Bearer ' + token);
     return this.http.post<string>(this.baseUrl + '/issueRootCertificate', certificate, {headers, responseType: 'text' as 'json' });
@@ -24,6 +24,15 @@ export class CertificateService {
     const headers = new HttpHeaders().set('Authorization', 'Bearer ' + token);
     return this.http.get<Certificate[]>(this.baseUrl + '/getRootCertificates', {headers});
   }
+
+  issueCertificate(payload: { certificate: Certificate; issuerSerialNumber: string }): Observable<string> {
+    const token = localStorage.getItem('jwtToken');
+    const headers = new HttpHeaders().set('Authorization', 'Bearer ' + token);
+
+    return this.http.post<string>(this.baseUrl + '/issueCertificate', payload, { headers, responseType: 'text' as 'json' });
+  }
+
+  
 
 
 }

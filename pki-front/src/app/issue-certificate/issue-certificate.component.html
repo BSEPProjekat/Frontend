@@ -1,11 +1,13 @@
 <h2>Issue Certificate</h2>
 
+<!-- Dropdown van forme -->
+<label for="type">Certificate Type:</label>
+<select id="type" [(ngModel)]="selectedType" class="form-control">
+  <option value="">--Select Type--</option>
+  <option *ngFor="let t of types" [value]="t">{{ t }}</option>
+</select>
+
 <form [formGroup]="certificateForm" (ngSubmit)="onSubmit()">
-  <label for="type">Certificate Type:</label>
-  <select id="type" formControlName="type" class="form-control">
-    <option value="">--Select Type--</option>
-    <option *ngFor="let t of types" [value]="t">{{ t }}</option>
-  </select>
 
   <input formControlName="alias" placeholder="Certificate alias" class="form-control" />
   <input formControlName="commonName" placeholder="Common Name" class="form-control" />
@@ -22,7 +24,9 @@
   <label>End Date:</label>
   <input type="date" formControlName="endDate" class="form-control" />
 
-  <button type="submit" [disabled]="certificateForm.invalid" class="btn btn-success mt-3">
-    Submit
+  <button type="submit"
+          [disabled]="certificateForm.invalid"
+          class="btn btn-success mt-3">
+    {{ selectedType === 'regular' ? 'Next' : 'Submit' }}
   </button>
 </form>

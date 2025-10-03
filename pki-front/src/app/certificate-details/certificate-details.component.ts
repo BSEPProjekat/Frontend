@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { Certificate } from '../model/certificate';
 
 @Component({
@@ -8,4 +8,10 @@ import { Certificate } from '../model/certificate';
 })
 export class CertificateDetailsComponent {
   @Input() certificates: Certificate[] = [];
+  @Input() showSelectButton: boolean = false;   
+  @Output() selectCertificate = new EventEmitter<Certificate>();
+
+  onSelect(cert: Certificate) {
+    this.selectCertificate.emit(cert);
+  }
 }
