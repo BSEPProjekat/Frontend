@@ -21,7 +21,7 @@ export class IssuerSelectComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.certificateService.getRootCertificates().subscribe({
+    this.certificateService.getValidCAs().subscribe({
       next: (data) => {
         this.certificates = data;
         this.loading = false;

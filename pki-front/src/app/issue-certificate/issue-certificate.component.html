@@ -24,6 +24,18 @@
   <label>End Date:</label>
   <input type="date" formControlName="endDate" class="form-control" />
 
+  <div *ngIf="selectedType === 'regular'">
+  <label for="isCA">Is certificate authority:</label>
+  <select id="isCA" formControlName="isCA" class="form-control">
+    <option [ngValue]="true">Is a certificate authority</option>
+    <option [ngValue]="false">Is not a certificate authority</option>
+  </select>
+</div>
+<div *ngIf="selectedType === 'self-signed'">
+  <label for="isCA">Is certificate authority:</label>
+  <input type="text" class="form-control" value="Is a certificate authority" disabled />
+</div>
+
   <button type="submit"
           [disabled]="certificateForm.invalid"
           class="btn btn-success mt-3">

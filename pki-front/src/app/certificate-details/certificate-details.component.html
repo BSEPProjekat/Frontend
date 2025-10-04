@@ -10,6 +10,10 @@
     <p><strong>Valid from:</strong> {{ certificate.startDate | date }}</p>
     <p><strong>Valid until:</strong> {{ certificate.endDate | date }}</p>
     <p><strong>Serial number:</strong> {{ certificate.serialNumber }}</p>
+    <div *ngIf="certificate.isCA;then isCA else isNotCA"></div>
+    <ng-template #isCA>Basic constraints: Is a certification authority</ng-template>
+    <ng-template #isNotCA>Basic constraints: Is not a certification authority</ng-template>
+    <p><strong>Key usages:</strong> {{ certificate.keyUsage }}</p>
     <p><strong>Public Key:</strong></p>
     <textarea readonly rows="4" cols="50">{{ certificate.publicKey }}</textarea>
 
@@ -17,5 +21,11 @@
             (click)="onSelect(certificate)">
       Select
     </button>
+    <button *ngIf="showDownloadButton"
+        class="btn btn-success mt-2"
+        (click)="onDownload(certificate)">
+  Download
+</button>
+
   </div>
 </div>

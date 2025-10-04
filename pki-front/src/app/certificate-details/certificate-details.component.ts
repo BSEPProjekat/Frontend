@@ -9,9 +9,13 @@ import { Certificate } from '../model/certificate';
 export class CertificateDetailsComponent {
   @Input() certificates: Certificate[] = [];
   @Input() showSelectButton: boolean = false;   
+  @Input() showDownloadButton: boolean = false;
   @Output() selectCertificate = new EventEmitter<Certificate>();
 
-  onSelect(cert: Certificate) {
-    this.selectCertificate.emit(cert);
+  onSelect(certificate: Certificate) {
+    this.selectCertificate.emit(certificate);
+  }
+  onDownload(certificate: Certificate) {
+    this.selectCertificate.emit(certificate)
   }
 }

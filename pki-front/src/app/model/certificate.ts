@@ -10,5 +10,7 @@ export interface Certificate {
   startDate: string;      
   endDate: string;
   publicKey: string; 
-  serialNumber: string;       
+  serialNumber: string;
+  isCA: boolean;
+  keyUsage: string;        
 }

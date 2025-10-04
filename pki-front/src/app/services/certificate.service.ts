@@ -19,10 +19,10 @@ export class CertificateService {
     return this.http.post<string>(this.baseUrl + '/issueRootCertificate', certificate, {headers, responseType: 'text' as 'json' });
   }
 
-  getRootCertificates(): Observable<Certificate[]> {
+  getCertificates(): Observable<Certificate[]> {
     const token = localStorage.getItem('jwtToken');
     const headers = new HttpHeaders().set('Authorization', 'Bearer ' + token);
-    return this.http.get<Certificate[]>(this.baseUrl + '/getRootCertificates', {headers});
+    return this.http.get<Certificate[]>(this.baseUrl + '/getCertificates', {headers});
   }
 
   issueCertificate(payload: { certificate: Certificate; issuerSerialNumber: string }): Observable<string> {
@@ -32,7 +32,21 @@ export class CertificateService {
     return this.http.post<string>(this.baseUrl + '/issueCertificate', payload, { headers, responseType: 'text' as 'json' });
   }
 
-  
+  getValidCAs(): Observable<Certificate[]> {
+    const token = localStorage.getItem('jwtToken');
+    const headers = new HttpHeaders().set('Authorization', 'Bearer ' + token);
+    return this.http.get<Certificate[]>(this.baseUrl + '/getValidCAs', {headers});
+  }
+
+  downloadCertificate(serialNumber: string): Observable<string> {
+  const token = localStorage.getItem('jwtToken');
+  const headers = new HttpHeaders().set('Authorization', 'Bearer ' + token);
+
+  return this.http.post(`${this.baseUrl}/download/${serialNumber}`, {}, {
+    headers,
+    responseType: 'text'  // ← umesto 'json'
+  });
+}
 
 
 }

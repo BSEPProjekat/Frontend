@@ -1,2 +1,8 @@
 <div *ngIf="loading">Loading...</div>
-<app-certificate-details *ngIf="!loading" [certificates]="certificates"></app-certificate-details>
+<app-certificate-details 
+  *ngIf="!loading"
+  [certificates]="certificates"
+  [showDownloadButton]="true"
+  (selectCertificate)="onDownload($event)">
+</app-certificate-details>
+

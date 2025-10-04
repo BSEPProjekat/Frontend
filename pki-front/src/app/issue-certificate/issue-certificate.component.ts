@@ -16,26 +16,29 @@ export class IssueCertificateComponent {
 
   constructor(private fb: FormBuilder, private certificateService: CertificateService, private router: Router) {
     this.certificateForm = this.fb.group({
-    alias: ['', Validators.required],
-    commonName: ['', Validators.required],
-    surname: [''],
-    givenName: [''],
-    organization: ['', Validators.required],
-    organizationalUnit: [''],
-    country: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(2)]],
-    email: ['', [Validators.required, Validators.email]],
-    startDate: ['', Validators.required],
-    endDate: ['', Validators.required]
+  alias: ['', Validators.required],
+  commonName: ['', Validators.required],
+  surname: [''],
+  givenName: [''],
+  organization: ['', Validators.required],
+  organizationalUnit: [''],
+  country: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(2)]],
+  email: ['', [Validators.required, Validators.email]],
+  startDate: ['', Validators.required],
+  endDate: ['', Validators.required],
+  isCA: [false]   
 });
 
   }
 
   onSubmit() {
   if (this.selectedType === 'self-signed') {
+    this.certificateForm.patchValue({ isCA: true });
     const data: Certificate = this.certificateForm.value as Certificate;
     this.certificateService.issueRootCertificate(data).subscribe({
       next: (resp) => {
         console.log('Server response:', resp);
+        this.router.navigate(['/home']); 
         alert('Certificate successfully issued!');
       },
       error: (err) => {
