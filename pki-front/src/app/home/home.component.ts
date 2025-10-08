@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { AuthService } from '../services/auth.service';
+import { KeycloakService } from '../services/keycloak.service';
 import { Router } from '@angular/router';
 
 @Component({
@@ -9,10 +9,10 @@ import { Router } from '@angular/router';
 })
 
 export class HomeComponent {
-  constructor(private authService: AuthService, private router: Router) {}
+  constructor(private keycloakService: KeycloakService, private router: Router) {}
   
   onLogout() {
-    this.authService.logout();
+    this.keycloakService.logout();
     this.router.navigate(['/login']);
   }
   onCertificates() {

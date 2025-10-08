@@ -1,6 +1,5 @@
 <h2>Issue Certificate</h2>
 
-<!-- Dropdown van forme -->
 <label for="type">Certificate Type:</label>
 <select id="type" [(ngModel)]="selectedType" class="form-control">
   <option value="">--Select Type--</option>
@@ -25,15 +24,15 @@
   <input type="date" formControlName="endDate" class="form-control" />
 
   <div *ngIf="selectedType === 'regular'">
-  <label for="isCA">Is certificate authority:</label>
+  <label for="isCA">Is certification authority:</label>
   <select id="isCA" formControlName="isCA" class="form-control">
-    <option [ngValue]="true">Is a certificate authority</option>
-    <option [ngValue]="false">Is not a certificate authority</option>
+    <option [ngValue]="true">Is a certification authority</option>
+    <option [ngValue]="false">Is not a certification authority</option>
   </select>
 </div>
 <div *ngIf="selectedType === 'self-signed'">
-  <label for="isCA">Is certificate authority:</label>
-  <input type="text" class="form-control" value="Is a certificate authority" disabled />
+  <label for="isCA">Is certification authority:</label>
+  <input type="text" class="form-control" value="Is a certification authority" disabled />
 </div>
 
   <button type="submit"

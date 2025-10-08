@@ -15,18 +15,16 @@ export class CertificatesComponent implements OnInit {
 
   constructor(private certificateService: CertificateService, private router: Router) {}
 
-  ngOnInit(): void {
-    this.certificateService.getCertificates().subscribe({
-      next: (data) => {
-        this.certificates = data;
-        this.loading = false;
-      },
-      error: (err) => {
-        console.error('Greška pri učitavanju sertifikata', err);
-        this.loading = false;
-      }
-    });
+  async ngOnInit(): Promise<void> {
+  try {
+    this.certificates = await this.certificateService.getCertificates();
+  } catch (err) {
+    console.error('Greška pri učitavanju sertifikata', err);
+  } finally {
+    this.loading = false;
   }
+}
+
 
   onDownload(certificate: Certificate) {
     this.selectedCertificate = certificate;

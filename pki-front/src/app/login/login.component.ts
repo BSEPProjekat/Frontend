@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
-import { AuthService } from '../services/auth.service';
 import { Router } from '@angular/router';
+import { KeycloakService } from '../services/keycloak.service';
 
 @Component({
   selector: 'app-login',
@@ -13,20 +13,19 @@ export class LoginComponent {
   captcha: string = ""
   captchaResolved: boolean = false;
 
-  constructor(private authService: AuthService, private router: Router) {}
+  constructor(private keycloakService: KeycloakService, private router: Router) {}
 
   onLogin() {
-    if(!this.captchaResolved) return;
-    this.authService.login(this.username, this.password).subscribe({
-      next: token => {
-        this.authService.saveToken(token);
-        this.router.navigate(['/home'])
-        alert('Login successful!');
-      },
-      error: err => {
-        alert('Login failed!');
-      }
-    });
+    if (!this.captchaResolved) {
+      alert('Please complete the CAPTCHA before logging in.');
+      return;
+    }
+
+    this.keycloakService.login();
+  }
+
+  onLogout() {
+    this.keycloakService.logout();
   }
 
   resolved(captchaResponse: string){

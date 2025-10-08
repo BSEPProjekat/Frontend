@@ -14,8 +14,8 @@ const routes: Routes = [
   {path: 'certificates', component: CertificatesComponent},
   {path: 'selectIssuers', component: IssuerSelectComponent},
 
-  { path: '', redirectTo: '/login', pathMatch: 'full' }, 
-  { path: '**', redirectTo: '/login' },
+  { path: '', redirectTo: '/home', pathMatch: 'full' }, 
+  { path: '**', redirectTo: '/home' },
                    
 ];
 
