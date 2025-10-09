@@ -10,7 +10,7 @@ import { KeycloakService } from './keycloak.service';
   providedIn: 'root'
 })
 export class CertificateService {
-  private baseUrl = 'http://localhost:8081';
+  private baseUrl = 'https://localhost:8443';
 
   constructor(private http: HttpClient, private keycloakService: KeycloakService) { }
 
